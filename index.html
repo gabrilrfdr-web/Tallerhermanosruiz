@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce el catálogo de vehículos de Taller Hermanos Ruiz y solicita información directamente por WhatsApp.">
+  <meta name="theme-color" content="#151515">
+  <title>Taller Hermanos Ruiz | Encuentra tu próximo auto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Taller Hermanos Ruiz, inicio">
+        <span class="brand-mark" aria-hidden="true"><img src="Icono.png" alt=""></span>
+        <span class="brand-name">TALLER <strong>HERMANOS RUIZ</strong><small>CONFIANZA SOBRE RUEDAS</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a class="nav-contact" href="#contacto">Contáctanos <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Automóvil deportivo estacionado en un entorno urbano"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="eyebrow light-eyebrow"><span></span> TALLER HERMANOS RUIZ</div>
+        <h1>El camino hacia<br>tu próximo <em>auto</em><span class="turquoise-dot">.</span></h1>
+        <p>Encuentra vehículos seleccionados para acompañarte en cada kilómetro. Atención cercana, información clara y confianza en cada paso.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalogo">Explorar vehículos <span aria-hidden="true">↗</span></a>
+          <a class="text-link light-link" href="#nosotros">Conoce más <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span>Tu próximo viaje comienza aquí</span></div>
+      </div>
+      <div class="hero-number" aria-hidden="true">01 <span>/ 03</span></div>
+    </section>
+
+    <section class="quick-facts" aria-label="Ventajas de Taller Hermanos Ruiz">
+      <div class="container facts-grid">
+        <div class="fact"><span class="fact-icon">01</span><div><strong>Atención cercana</strong><small>Te acompañamos en tu elección</small></div></div>
+        <div class="fact"><span class="fact-icon">02</span><div><strong>Opciones para ti</strong><small>Conoce nuestro catálogo</small></div></div>
+        <div class="fact"><span class="fact-icon">03</span><div><strong>Contacto directo</strong><small>Resolvemos tus consultas</small></div></div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div>
+            <div class="eyebrow"><span></span> NUESTRA SELECCIÓN</div>
+            <h2>Encuentra el auto<br>que va contigo<span class="turquoise-dot">.</span></h2>
+          </div>
+          <p>Explora los vehículos disponibles y encuentra los detalles que necesitas para tomar tu decisión.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-count"><strong id="vehicleCount">0</strong> vehículos en catálogo</div>
+          <div class="filters">
+            <label class="search-box" for="vehicleSearch">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="vehicleSearch" placeholder="Buscar marca o modelo..." autocomplete="off">
+            </label>
+            <label class="select-wrap" for="brandFilter">
+              <span class="sr-only">Filtrar por marca</span>
+              <select id="brandFilter"><option value="">Todas las marcas</option></select>
+            </label>
+            <label class="select-wrap" for="yearFilter">
+              <span class="sr-only">Filtrar por año</span>
+              <select id="yearFilter"><option value="">Todos los años</option></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="vehicle-grid" id="vehicleGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon">⌕</span>
+          <h3>No encontramos vehículos</h3>
+          <p>Prueba con otra búsqueda o cambia los filtros.</p>
+          <button class="button button-dark" id="clearFilters" type="button">Limpiar filtros</button>
+        </div>
+        <p class="catalog-disclaimer">Los vehículos, precios y fotografías de esta página son demostrativos. Actualiza el catálogo con la información real del negocio antes de publicarlo.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="nosotros">
+      <div class="about-photo" role="img" aria-label="Detalle de un vehículo en un taller automotriz"></div>
+      <div class="about-content">
+        <div class="eyebrow light-eyebrow"><span></span> QUIÉNES SOMOS</div>
+        <h2>Más que encontrar<br>un auto, es encontrar<br><em>confianza.</em></h2>
+        <p>En Taller Hermanos Ruiz creemos que elegir un vehículo debe ser una experiencia clara y sencilla. Queremos escuchar lo que buscas, orientarte y ayudarte a encontrar una opción que se ajuste a tus necesidades.</p>
+        <a class="button button-outline" href="#contacto">Hablemos de tu próximo auto <span aria-hidden="true">↗</span></a>
+        <div class="about-signature"><span class="signature-line"></span><span>TALLER HERMANOS RUIZ</span></div>
+      </div>
+    </section>
+
+    <section class="section location-section" id="ubicacion">
+      <div class="container location-layout">
+        <div class="location-copy">
+          <div class="eyebrow"><span></span> ESTAMOS PARA ATENDERTE</div>
+          <h2>Ven a<br>conocernos<span class="turquoise-dot">.</span></h2>
+          <p>Estamos preparando todos los detalles para recibirte. Consulta nuestra ubicación y escríbenos antes de visitarnos.</p>
+          <div class="address-block">
+            <span class="address-icon" aria-hidden="true">⌖</span>
+            <div><small>NUESTRA DIRECCIÓN</small><strong id="businessAddress">Dirección pendiente de configurar</strong></div>
+          </div>
+          <a class="button button-dark" id="directionsLink" href="#ubicacion" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="map-frame" id="mapFrame">
+          <div class="map-placeholder" id="mapPlaceholder">
+            <div class="map-pin" aria-hidden="true">⌖</div>
+            <strong>Tu ubicación aparecerá aquí</strong>
+            <span>Configura la dirección real del negocio en <code>script.js</code>.</span>
+          </div>
+          <iframe id="businessMap" title="Mapa de ubicación de Taller Hermanos Ruiz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+          <div class="map-label"><span class="map-label-dot"></span> TALLER HERMANOS RUIZ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacto">
+      <div class="container contact-band-inner">
+        <div>
+          <div class="eyebrow light-eyebrow"><span></span> ¿TIENES ALGUNA CONSULTA?</div>
+          <h2>Hablemos de tu<br>próximo vehículo.</h2>
+        </div>
+        <a class="button button-primary" id="contactWhatsApp" href="#contacto">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="contact-orbit" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#inicio" aria-label="Taller Hermanos Ruiz, inicio">
+        <span class="brand-mark" aria-hidden="true"><img src="Icono.png" alt=""></span>
+        <span class="brand-name">TALLER <strong>HERMANOS RUIZ</strong><small>CONFIANZA SOBRE RUEDAS</small></span>
+      </a>
+      <div class="footer-links"><strong>EXPLORA</strong><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#ubicacion">Ubicación</a></div>
+      <div class="footer-links"><strong>CONTACTO</strong><span id="footerAddress">Dirección pendiente</span><a id="footerWhatsApp" href="#contacto">WhatsApp</a></div>
+      <a class="back-top" href="#inicio" aria-label="Volver arriba">↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="currentYear"></span> Taller Hermanos Ruiz. Todos los derechos reservados.</span><span>HECHO CON CONFIANZA <b>●</b></span></div>
+  </footer>
+
+  <a class="floating-whatsapp" id="floatingWhatsApp" href="#contacto" aria-label="Contactar por WhatsApp" title="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7A12.8 12.8 0 1 0 16.02 3.2Zm0 23.3c-2 0-3.96-.54-5.67-1.57l-.4-.24-3.86 1.01 1.03-3.76-.26-.41a10.55 10.55 0 1 1 9.16 4.97Zm5.8-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.74-1.78-1.02-2.43-.27-.64-.54-.55-.74-.56l-.63-.01c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.1 1.32 3.32c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z"/></svg>
+  </a>
+
+  <dialog class="lead-dialog" id="leadDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-topline"><span>CONSULTA DE VEHÍCULO</span><button class="dialog-close" id="closeDialog" type="button" aria-label="Cerrar formulario">×</button></div>
+    <div class="dialog-heading"><div class="eyebrow"><span></span> UN PASO MÁS CERCA</div><h2 id="dialogTitle">Nos interesa<br><em>ayudarte.</em></h2><p>Completa tus datos para preparar tu consulta por WhatsApp.</p></div>
+    <div class="selected-vehicle" id="selectedVehicle"></div>
+    <form id="leadForm">
+      <div class="form-grid">
+        <label>Nombre<input name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required minlength="2"></label>
+        <label>Apellido<input name="apellido" type="text" autocomplete="family-name" placeholder="Tu apellido" required minlength="2"></label>
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="Ej. 6000-0000" required pattern="[0-9+()\s-]{7,20}" title="Introduce un teléfono válido."></label>
+        <label>Correo electrónico<input name="correo" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required></label>
+        <label class="full-field">Cédula<input name="cedula" type="text" placeholder="Tu número de cédula" required minlength="4" maxlength="30"></label>
+      </div>
+      <label class="consent-check"><input name="consentimiento" type="checkbox" required><span>Autorizo que estos datos se incluyan en el mensaje que abriré en WhatsApp para gestionar esta consulta.</span></label>
+      <p class="privacy-note">Tus datos no se guardan en esta página. Al continuar, WhatsApp se abrirá con el mensaje preparado para que puedas revisarlo y enviarlo.</p>
+      <button class="button button-primary submit-button" type="submit">Continuar a WhatsApp <span aria-hidden="true">↗</span></button>
+      <p class="form-feedback" id="formFeedback" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
